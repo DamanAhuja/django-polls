@@ -1,0 +1,12 @@
+{% extends "polls/base.html" %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<h1>{{ question.text }}</h1>
+{% for choice in question.choices.all %}
+<div class="card">
+  {{ choice.text }}: <b>{{ choice.votes }} vote{{ choice.votes|pluralize }}</b>
+  <progress value="{{ choice.votes }}" max="{% if question.total %}{{ question.total }}{% else %}1{% endif %}"></progress>
+</div>
+{% endfor %}
+<p><a href="{% url 'polls:detail' question.pk %}">Vote again</a> · <a href="{% url 'polls:index' %}">All polls</a></p>
+{% endblock %}

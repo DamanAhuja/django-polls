@@ -1,0 +1,14 @@
+{% extends "polls/base.html" %}
+{% block content %}
+<h1>Polls</h1>
+{% for question in object_list %}
+<div class="card">
+  <h2><a href="{% url 'polls:detail' question.pk %}">{{ question.text }}</a></h2>
+  <span class="muted">{{ question.total|default:0 }} vote{{ question.total|default:0|pluralize }} ·
+    <a href="{% url 'polls:results' question.pk %}">Results</a></span>
+</div>
+{% empty %}
+<p>No polls yet.</p>
+{% endfor %}
+<p class="muted"><a href="{% url 'admin:index' %}">Admin</a></p>
+{% endblock %}

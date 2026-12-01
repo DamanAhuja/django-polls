@@ -1,0 +1,14 @@
+{% extends "polls/base.html" %}
+{% block title %}{{ question.text }}{% endblock %}
+{% block content %}
+<h1>{{ question.text }}</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="{% url 'polls:vote' question.pk %}">
+  {% csrf_token %}
+  {% for choice in question.choices.all %}
+  <label class="option"><input type="radio" name="choice" value="{{ choice.pk }}"> {{ choice.text }}</label>
+  {% endfor %}
+  <button>Vote</button>
+</form>
+<p><a href="{% url 'polls:index' %}">All polls</a></p>
+{% endblock %}
